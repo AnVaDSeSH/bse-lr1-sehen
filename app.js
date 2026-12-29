@@ -43,6 +43,7 @@ function show() {
     append(line, 'b', p.crm + ' · ' + p.name);
     append(line, 'strong', usd(p.monthly) + ' / міс.');
     append(card, 'p', seats + ' × ' + usd(p.price) + ' за місце');
+    append(card, 'p', 'За 12 місяців — ' + usd(p.annual));
     const reasons = [];
     if (p.over) reasons.push('Понад бюджет на ' + usd(p.over));
     if (p.missing.length) reasons.push('Бракує функцій — ' + p.missing.join(', '));

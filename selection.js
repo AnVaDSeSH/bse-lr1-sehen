@@ -10,7 +10,9 @@ function selectPlans(plans, seats, budget, needs) {
     const missing = needs.filter(item => !plan.features.includes(item));
     const over = Math.max(0, monthly - budget);
     const partial = missing.length > 0 || over > 0;
-    return { ...plan, monthly, missing, over, partial };
+    const annual = monthly * 12;
+    if (!Number.isSafeInteger(annual)) throw Error('Завелика річна сума.');
+    return { ...plan, monthly, annual, missing, over, partial };
   });
 
   ranked.sort((a, b) => a.partial - b.partial ||
