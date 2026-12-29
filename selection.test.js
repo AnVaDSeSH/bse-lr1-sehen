@@ -38,3 +38,10 @@ test('Нуль місць', () => assert.throws(() => selectPlans([],0,0,all),/�
 test('Дробові місця', () => assert.throws(() => selectPlans([],1.5,0,all),/місць/));
 test('Від’ємний бюджет', () => assert.throws(() => selectPlans([],1,-1,all),/Бюджет/));
 test('Немає потрібних функцій', () => assert.throws(() => selectPlans([],1,0,[]),/функцію/));
+test('CRM-13. П’ять місць по 10 доларів дають 600 доларів за рік', () => {
+  const [p] = choose([plan('А',1000)]);
+  assert.equal(p.annual,60000);
+});
+test('CRM-13. Нульова ціна не змінюється за рік', () => {
+  assert.equal(choose([plan('А',0)])[0].annual,0);
+});
