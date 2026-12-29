@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Вибір · Підбір тарифів</title>
+<link rel="stylesheet" href="style.css">
+<header><b>CRM Вибір</b><span>Навчальний каталог · USD</span></header>
+<main>
+<h1>Підбір тарифів</h1>
+<p>Порівняйте місячні витрати на весь відділ. Ціни та назви умовні.</p>
+<div class="grid">
+<form novalidate>
+<label for="seats">Кількість місць</label>
+<input type="number" min="1" step="1" id="seats" value="5" aria-describedby="seatsError">
+<small id="seatsError"></small>
+<label for="budget">Бюджет на місяць, $</label>
+<input type="text" inputmode="decimal" id="budget" value="100" aria-describedby="budgetError">
+<small id="budgetError"></small>
+<fieldset><legend>Потрібні функції</legend>
+<label><input type="checkbox" checked value="Звітність">Звітність</label>
+<label><input type="checkbox" checked value="Календар">Календар</label>
+<label><input type="checkbox" value="Чат">Чат</label>
+<small id="needsError"></small></fieldset>
+<button>Підібрати тарифи</button>
+</form>
+<section aria-live="polite"><h2>Результати</h2><div id="results"></div></section>
+</div>
+<details><summary>Усі тарифи в каталозі</summary><div id="list"></div></details>
+</main>
+<script src="selection.js"></script>
+<script src="app.js"></script>
+</html>
