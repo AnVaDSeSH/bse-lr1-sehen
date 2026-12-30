@@ -1,0 +1,92 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 175
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #36596D
+skinparam defaultFontColor #122D40
+skinparam ArrowFontColor #15364B
+skinparam TitleFontColor #15364B
+skinparam classBackgroundColor #F5FAFB
+skinparam classHeaderBackgroundColor #D6EEE9
+skinparam classBorderColor #42677C
+skinparam usecaseBackgroundColor #ECF7F6
+skinparam usecaseBorderColor #257367
+skinparam actorBorderColor #36596D
+skinparam actorBackgroundColor #D6EEE9
+skinparam ParticipantBackgroundColor #DBF0ED
+skinparam ParticipantBorderColor #257367
+skinparam LifeLineBackgroundColor #BFDFDC
+skinparam LifeLineBorderColor #36596D
+skinparam SequenceGroupHeaderBackgroundColor #DBF0ED
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #36596D
+skinparam SequenceGroupFontColor #132945
+skinparam padding 5
+
+skinparam classAttributeIconSize 0
+hide circle
+class Catalog {
+ - tariffs: Tariff[]
+ + list(): Tariff[]
+}
+class Tariff {
+ - crm: string
+ - name: string
+ - priceCents: integer
+ - features: string[]
+ + monthly(seats: integer): integer
+}
+class Criteria {
+ - seats: integer
+ - budgetCents: integer
+ - needs: string[]
+ + validate(): void
+}
+class Match {
+ - tariff: Tariff
+ - monthly: integer
+ - annual: integer
+ - missing: string[]
+ - over: integer
+ - partial: boolean
+ + isFull(): boolean
+}
+class SelectionResult {
+ - criteria: Criteria
+ - matches: Match[]
+ + isEmpty(): boolean
+}
+class SelectionEngine {
+ - catalog: Catalog
+ + select(criteria: Criteria): SelectionResult
+ + evaluate(tariff: Tariff, criteria: Criteria): Match
+ + rank(matches: Match[]): Match[]
+}
+class Session {
+ - sessionId: string
+ + isAuthenticated(): boolean
+}
+class AuthenticatedSession {
+ - userId: string
+ + isAuthenticated(): boolean
+ + ownerId(): string
+}
+class SavedSelectionStore {
+ - records: Map
+ + save(session: AuthenticatedSession, result: SelectionResult): string
+ + open(session: AuthenticatedSession, id: string): SelectionResult
+}
+Catalog "1" o-- "0..*" Tariff
+Match "0..*" --> "1" Tariff
+SelectionResult "1" *-- "0..3" Match
+SelectionResult "0..*" --> "1" Criteria
+SelectionEngine "0..*" --> "1" Catalog
+SelectionEngine ..> Criteria
+SelectionEngine ..> SelectionResult
+SelectionEngine ..> Match
+Session <|-- AuthenticatedSession
+SavedSelectionStore ..> AuthenticatedSession
+SavedSelectionStore "0..1" --> "0..*" SelectionResult : збережені копії
+@enduml
