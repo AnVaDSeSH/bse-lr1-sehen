@@ -1,0 +1,52 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 175
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #36596D
+skinparam defaultFontColor #122D40
+skinparam ArrowFontColor #15364B
+skinparam TitleFontColor #15364B
+skinparam classBackgroundColor #F5FAFB
+skinparam classHeaderBackgroundColor #D6EEE9
+skinparam classBorderColor #42677C
+skinparam usecaseBackgroundColor #ECF7F6
+skinparam usecaseBorderColor #257367
+skinparam actorBorderColor #36596D
+skinparam actorBackgroundColor #D6EEE9
+skinparam ParticipantBackgroundColor #DBF0ED
+skinparam ParticipantBorderColor #257367
+skinparam LifeLineBackgroundColor #BFDFDC
+skinparam LifeLineBorderColor #36596D
+skinparam SequenceGroupHeaderBackgroundColor #DBF0ED
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #36596D
+skinparam SequenceGroupFontColor #132945
+skinparam padding 5
+
+actor "Гість" as Guest
+actor "Авторизований\nкористувач" as User
+User --|> Guest
+rectangle "CRM Вибір" {
+ usecase "UC-01\nПереглянути тарифи" as Catalog
+ usecase "UC-03\nОтримати добірку" as Select
+ usecase "UC-03a\nПеревірити критерії" as Validate
+ usecase "UC-03b\nПоказати річні витрати" as Annual
+ usecase "UC-04\nПояснити частковий збіг" as Partial
+ usecase "UC-03c\nПовідомити про\nпорожній каталог" as Empty
+ usecase "UC-05a\nЗберегти добірку" as Save
+ usecase "UC-05b\nУвійти" as Login
+ usecase "UC-05c\nВідкрити власну добірку" as Open
+ Select ..> Validate : <<include>>
+ Annual ..> Select : <<extend>>\n[є тарифи]
+ Partial ..> Select : <<extend>>\n[частковий збіг]
+ Empty ..> Select : <<extend>>\n[немає тарифів]
+ Login ..> Save : <<extend>>\n[гість]
+}
+Guest -- Catalog
+Guest -- Select
+Guest -- Save
+User -- Open
+@enduml

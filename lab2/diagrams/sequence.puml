@@ -1,0 +1,71 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 175
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #36596D
+skinparam defaultFontColor #122D40
+skinparam ArrowFontColor #15364B
+skinparam TitleFontColor #15364B
+skinparam classBackgroundColor #F5FAFB
+skinparam classHeaderBackgroundColor #D6EEE9
+skinparam classBorderColor #42677C
+skinparam usecaseBackgroundColor #ECF7F6
+skinparam usecaseBorderColor #257367
+skinparam actorBorderColor #36596D
+skinparam actorBackgroundColor #D6EEE9
+skinparam ParticipantBackgroundColor #DBF0ED
+skinparam ParticipantBorderColor #257367
+skinparam LifeLineBackgroundColor #BFDFDC
+skinparam LifeLineBorderColor #36596D
+skinparam SequenceGroupHeaderBackgroundColor #DBF0ED
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #36596D
+skinparam SequenceGroupFontColor #132945
+skinparam padding 5
+
+hide footbox
+autonumber
+actor "Гість" as Guest
+boundary "Форма" as UI
+control "SelectionEngine" as Engine
+entity "Criteria" as Criteria
+entity "Catalog" as Catalog
+Guest -> UI : ввести дані, натиснути «Підібрати тарифи»
+activate UI
+UI -> Engine : select(criteria)
+activate Engine
+Engine -> Criteria : validate()
+activate Criteria
+Criteria --> Engine : коректно / помилки
+deactivate Criteria
+alt критерії некоректні
+ Engine --> UI : помилка поля
+ UI --> Guest : повідомлення біля поля
+else критерії коректні
+ Engine -> Catalog : list()
+ activate Catalog
+ Catalog --> Engine : тарифи[]
+ deactivate Catalog
+ alt каталог порожній
+  Engine --> UI : SelectionResult(criteria, [])
+  UI --> Guest : «Дані про CRM відсутні»
+ else є тарифи
+  loop для кожного тарифу
+   Engine -> Engine : evaluate(tariff, criteria)\nмісячна/річна суми, missing, over
+   activate Engine
+   Engine --> Engine : Match
+   deactivate Engine
+  end
+  Engine -> Engine : rank(matches), перші 3 CRM
+  activate Engine
+  Engine --> Engine : Match[]
+  deactivate Engine
+  Engine --> UI : SelectionResult
+  UI --> Guest : добірка та причини розбіжностей
+ end
+end
+deactivate Engine
+deactivate UI
+@enduml
